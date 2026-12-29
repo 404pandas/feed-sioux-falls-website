@@ -5,6 +5,7 @@ import Icon from '../../components/Icon';
 import { ContactCard, DonateCard } from '../../components/SupportForms';
 import { ORG } from '../../config/org';
 import { NeedsList, StatusPill, StoreLinks, usePublicSummary } from '../../components/PublicData';
+import Wishlist from '../../components/Wishlist';
 import { PageTitle } from './GetHelpPage';
 
 export default function GivePage() {
@@ -79,13 +80,7 @@ export default function GivePage() {
             </div>
           </div>
 
-          {ORG.links.amazonWishlist && (
-            <div style={{ marginBottom: 24 }}>
-              <Button href={ORG.links.amazonWishlist} variant="coin">
-                Shop our Amazon wish list <Icon name="external" />
-              </Button>
-            </div>
-          )}
+          {ORG.links.amazonWishlist && <Wishlist />}
 
           <h3 className="h2" style={{ marginBottom: 12 }}>
             Short on right now

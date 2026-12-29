@@ -65,7 +65,8 @@ All additive. The current mobile app keeps working unchanged (covered by `backen
    needs list as soon as an item runs low.
 
 ## To fill in
-- **Amazon wish list link** → `src/config/org.js` (`links.amazonWishlist`). The button stays hidden until set.
+- **Amazon wish list**: the list's link is in `src/config/org.js` (`links.amazonWishlist`; null hides it everywhere).
+  The Give page's item cards are in `src/config/wishlist.js`. The mobile app has a copy of both files.
 - Double-check the other links and team bios in the same file.
 - Have a native speaker check the two Spanish wording tweaks in `src/survey/strings/es.js`.
 
