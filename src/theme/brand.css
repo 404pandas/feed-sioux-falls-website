@@ -457,6 +457,115 @@
   }
 }
 
+/* Amazon wish list: a row of cards that swipes sideways */
+.wishlist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the row scrolls, not the page */
+  gap: var(--space-md);
+  margin-bottom: 36px;
+}
+.wish-ship {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px var(--space-md);
+  padding: 12px var(--space-md);
+  background: var(--teal-soft);
+  border: var(--outline);
+  border-radius: var(--radius-lg);
+}
+.wish-ship address {
+  font-style: normal;
+  font-weight: 700;
+}
+.wish-row {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  /* Room for the cards' shadows and focus rings, which scrolling clips. */
+  padding: 6px 6px 14px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 6px;
+  scrollbar-width: thin;
+}
+.wish-row:focus-visible {
+  outline: 3px solid var(--teal);
+  border-radius: var(--radius-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wish-row {
+    scroll-behavior: smooth;
+  }
+}
+.card.wish-card {
+  flex: 0 0 min(78%, 240px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wish-card .btn {
+  margin-top: auto;
+}
+.wish-pic {
+  display: grid;
+  place-items: center;
+  height: 96px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+  background: var(--teal-soft);
+}
+.wish-art {
+  width: 72px;
+  height: 72px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wish-tag {
+  align-self: flex-start;
+  background: var(--coin);
+  font-size: 14px;
+}
+.wish-tag.is-top {
+  background: var(--heart);
+  color: #fff;
+}
+.wish-name {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.wish-price {
+  font-weight: 700;
+}
+.wish-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--space-md);
+}
+.wish-foot .body-muted {
+  flex: 1 1 260px;
+}
+.wish-nav {
+  display: flex;
+  gap: var(--space-sm);
+}
+@media (max-width: 520px) {
+  .wish-nav {
+    display: none; /* phones swipe */
+  }
+}
+
 .card.give-tile {
   display: flex;
   flex-direction: column;
